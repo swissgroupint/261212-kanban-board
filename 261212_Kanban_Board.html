@@ -11,41 +11,34 @@
 
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: #0a0a0f;
-    color: #e0e0e0;
+    background: #f5f7fa;
+    color: #2d3748;
     min-height: 100vh;
     overflow-x: hidden;
   }
 
-  /* Animated background grid */
+  /* Subtle background pattern */
   .bg-grid {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
     background-image:
-      linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
-    background-size: 50px 50px;
+      radial-gradient(circle at 25% 25%, rgba(59, 130, 246, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.03) 0%, transparent 50%);
     z-index: 0;
-    animation: gridMove 20s linear infinite;
   }
 
-  @keyframes gridMove {
-    0% { transform: translate(0, 0); }
-    100% { transform: translate(50px, 50px); }
-  }
-
-  /* Glow orbs */
+  /* Soft glow orbs — light version */
   .orb {
     position: fixed;
     border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.15;
+    filter: blur(100px);
+    opacity: 0.08;
     z-index: 0;
     animation: orbFloat 15s ease-in-out infinite;
   }
-  .orb-1 { width: 400px; height: 400px; background: #3b82f6; top: -100px; left: -100px; }
-  .orb-2 { width: 300px; height: 300px; background: #8b5cf6; bottom: -50px; right: -50px; animation-delay: -5s; }
-  .orb-3 { width: 250px; height: 250px; background: #06b6d4; top: 50%; left: 50%; animation-delay: -10s; }
+  .orb-1 { width: 500px; height: 500px; background: #93c5fd; top: -150px; left: -100px; }
+  .orb-2 { width: 400px; height: 400px; background: #c4b5fd; bottom: -100px; right: -100px; animation-delay: -5s; }
+  .orb-3 { width: 350px; height: 350px; background: #a5f3fc; top: 40%; left: 50%; animation-delay: -10s; }
 
   @keyframes orbFloat {
     0%, 100% { transform: translate(0, 0) scale(1); }
@@ -118,31 +111,32 @@
   }
 
   .stat-card {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 12px;
     padding: 14px 24px;
     text-align: center;
     min-width: 120px;
-    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     transition: all 0.3s ease;
   }
 
   .stat-card:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: #f8fafc;
     transform: translateY(-2px);
-    border-color: rgba(59, 130, 246, 0.3);
+    border-color: #93c5fd;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
   }
 
   .stat-card .stat-number {
     font-size: 1.8em;
     font-weight: 800;
-    color: #fff;
+    color: #1e293b;
   }
 
   .stat-card .stat-label {
     font-size: 0.75em;
-    color: #6b7280;
+    color: #94a3b8;
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-top: 2px;
@@ -161,7 +155,7 @@
 
   .priority-section h3 {
     font-size: 0.85em;
-    color: #6b7280;
+    color: #64748b;
     text-transform: uppercase;
     letter-spacing: 1.5px;
     margin-bottom: 15px;
@@ -179,8 +173,8 @@
     align-items: center;
     gap: 8px;
     padding: 8px 16px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 8px;
     font-size: 0.85em;
     transition: all 0.3s ease;
@@ -188,8 +182,9 @@
   }
 
   .priority-item:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: #f8fafc;
     transform: translateY(-1px);
+    border-color: #93c5fd;
   }
 
   .priority-item .company-icon {
@@ -198,11 +193,11 @@
 
   .priority-item .company-name {
     font-weight: 600;
-    color: #e0e0e0;
+    color: #1e293b;
   }
 
   .priority-item .company-count {
-    color: #6b7280;
+    color: #64748b;
     font-size: 0.8em;
   }
 
@@ -211,9 +206,9 @@
     margin-bottom: 25px;
     border-radius: 16px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(10px);
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     transition: all 0.3s ease;
     animation: fadeInUp 0.6s ease-out both;
   }
@@ -223,8 +218,8 @@
   .company-section:nth-child(3) { animation-delay: 0.6s; }
 
   .company-section:hover {
-    border-color: rgba(59, 130, 246, 0.2);
-    background: rgba(255, 255, 255, 0.03);
+    border-color: #93c5fd;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
   }
 
   .company-header {
@@ -232,8 +227,8 @@
     align-items: center;
     justify-content: space-between;
     padding: 16px 20px;
-    background: rgba(255, 255, 255, 0.02);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
   }
 
   .company-header-left {
@@ -249,12 +244,12 @@
   .company-info h2 {
     font-size: 1.1em;
     font-weight: 700;
-    color: #fff;
+    color: #1e293b;
   }
 
   .company-info .company-meta {
     font-size: 0.75em;
-    color: #6b7280;
+    color: #94a3b8;
     margin-top: 2px;
   }
 
@@ -267,9 +262,9 @@
     letter-spacing: 1px;
   }
 
-  .priority-badge-1 { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
-  .priority-badge-2 { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
-  .priority-badge-3 { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+  .priority-badge-1 { background: rgba(239, 68, 68, 0.08); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+  .priority-badge-2 { background: rgba(245, 158, 11, 0.08); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.2); }
+  .priority-badge-3 { background: rgba(16, 185, 129, 0.08); color: #059669; border: 1px solid rgba(16, 185, 129, 0.2); }
 
   /* Task table */
   .table-wrapper {
@@ -289,17 +284,18 @@
     font-size: 0.7em;
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    color: #6b7280;
+    color: #94a3b8;
     font-weight: 600;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    background: rgba(255, 255, 255, 0.01);
+    border-bottom: 2px solid #e2e8f0;
+    background: #f8fafc;
   }
 
   .task-table td {
     padding: 12px 16px;
     font-size: 0.85em;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid #f1f5f9;
     vertical-align: middle;
+    color: #374151;
   }
 
   .task-table tr:last-child td {
@@ -311,7 +307,7 @@
   }
 
   .task-table tr:hover {
-    background: rgba(255, 255, 255, 0.03);
+    background: #f8fafc;
   }
 
   /* Status badges */
@@ -326,10 +322,10 @@
     white-space: nowrap;
   }
 
-  .status-todo { background: rgba(107, 114, 128, 0.15); color: #9ca3af; }
-  .status-progress { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
-  .status-done { background: rgba(16, 185, 129, 0.15); color: #10b981; }
-  .status-blocked { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
+  .status-todo { background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; }
+  .status-progress { background: rgba(245, 158, 11, 0.08); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.2); }
+  .status-done { background: rgba(16, 185, 129, 0.08); color: #059669; border: 1px solid rgba(16, 185, 129, 0.2); }
+  .status-blocked { background: rgba(139, 92, 246, 0.08); color: #7c3aed; border: 1px solid rgba(139, 92, 246, 0.2); }
 
   /* Priority dots */
   .priority-dot {
@@ -340,16 +336,16 @@
     margin-right: 6px;
   }
 
-  .dot-critical { background: #ef4444; box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
-  .dot-high { background: #f59e0b; box-shadow: 0 0 8px rgba(245, 158, 11, 0.5); }
+  .dot-critical { background: #ef4444; }
+  .dot-high { background: #f59e0b; }
   .dot-medium { background: #10b981; }
-  .dot-low { background: #6b7280; }
+  .dot-low { background: #9ca3af; }
 
   /* Progress bar */
   .progress-bar-container {
     width: 100%;
     height: 4px;
-    background: rgba(255, 255, 255, 0.05);
+    background: #e2e8f0;
     border-radius: 2px;
     overflow: hidden;
     margin-top: 6px;
@@ -372,24 +368,24 @@
 
   /* Neel section special styling */
   .neel-section {
-    border-color: rgba(139, 92, 246, 0.2);
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.03), rgba(59, 130, 246, 0.03));
+    border-color: #c4b5fd;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.02), rgba(59, 130, 246, 0.02));
   }
 
   .dashboard-preview {
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
     border-radius: 12px;
     padding: 20px;
     margin: 15px;
     font-family: 'Courier New', monospace;
     font-size: 0.8em;
     line-height: 1.6;
-    color: #9ca3af;
+    color: #475569;
   }
 
-  .dashboard-preview .highlight { color: #10b981; }
-  .dashboard-preview .warning { color: #f59e0b; }
+  .dashboard-preview .highlight { color: #059669; font-weight: 600; }
+  .dashboard-preview .warning { color: #d97706; font-weight: 600; }
   .dashboard-preview .title { color: #3b82f6; font-weight: bold; }
 
   /* Meeting section */
@@ -402,16 +398,17 @@
     align-items: center;
     gap: 12px;
     padding: 12px 16px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 10px;
     margin-bottom: 8px;
     transition: all 0.3s ease;
   }
 
   .meeting-card:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: #f8fafc;
     transform: translateX(4px);
+    border-color: #93c5fd;
   }
 
   .meeting-type {
@@ -424,13 +421,13 @@
 
   .meeting-info .meeting-title {
     font-weight: 600;
-    color: #e0e0e0;
+    color: #1e293b;
     font-size: 0.9em;
   }
 
   .meeting-info .meeting-detail {
     font-size: 0.75em;
-    color: #6b7280;
+    color: #94a3b8;
     margin-top: 2px;
   }
 
@@ -441,15 +438,15 @@
     font-weight: 600;
   }
 
-  .meeting-done { background: rgba(16, 185, 129, 0.15); color: #10b981; }
-  .meeting-pending { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+  .meeting-done { background: rgba(16, 185, 129, 0.08); color: #059669; border: 1px solid rgba(16, 185, 129, 0.2); }
+  .meeting-pending { background: rgba(245, 158, 11, 0.08); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.2); }
 
   /* Footer */
   .footer {
     text-align: center;
     margin-top: 40px;
     padding: 20px;
-    color: #4b5563;
+    color: #94a3b8;
     font-size: 0.8em;
     animation: fadeInUp 0.8s ease-out 1s both;
   }
@@ -694,7 +691,7 @@
 
     <!-- Meeting Tracker -->
     <div class="meeting-section">
-      <h3 style="font-size: 0.9em; color: #6b7280; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; font-weight: 600;">📞 This Week's Meetings</h3>
+      <h3 style="font-size: 0.9em; color: #64748b; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; font-weight: 600;">📞 This Week's Meetings</h3>
 
       <div class="meeting-card">
         <span class="meeting-type">💬</span>
