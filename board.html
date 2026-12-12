@@ -272,9 +272,15 @@
   .priority-badge-3 { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
 
   /* Task table */
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
   .task-table {
     width: 100%;
     border-collapse: collapse;
+    min-width: 500px;
   }
 
   .task-table th {
@@ -547,6 +553,7 @@
       </div>
       <span class="company-priority-badge priority-badge-1">Priority #1</span>
     </div>
+    <div class="table-wrapper">
     <table class="task-table">
       <thead>
         <tr><th>Status</th><th>Task</th><th>Priority</th><th>Assigned</th><th>Due</th><th>Notes</th></tr>
@@ -594,6 +601,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
   </div>
 
   <!-- Neivaan -->
@@ -608,6 +616,7 @@
       </div>
       <span class="company-priority-badge priority-badge-2">Priority #2</span>
     </div>
+    <div class="table-wrapper">
     <table class="task-table">
       <thead>
         <tr><th>Status</th><th>Task</th><th>Priority</th><th>Assigned</th><th>Due</th><th>Notes</th></tr>
