@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishal's Command Center</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a0f;
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .bg-grid {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 0;
+  }
+  .content { position: relative; z-index: 1; text-align: center; }
+  h1 {
+    font-size: 48px; font-weight: 900;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+  .subtitle { font-size: 20px; color: #6b7280; margin-bottom: 50px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 900px; width: 100%; }
+  .card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 30px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(59, 130, 246, 0.4);
+    transform: translateY(-4px);
+  }
+  .card .icon { font-size: 40px; margin-bottom: 15px; }
+  .card .title { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .card .desc { font-size: 14px; color: #6b7280; line-height: 1.5; }
+  .card .link {
+    display: inline-block; margin-top: 15px;
+    color: #3b82f6; font-size: 13px; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="content">
+  <h1>⚡ Command Center</h1>
+  <div class="subtitle">Vishal's AI-Powered Operations Dashboard</div>
+  <div class="cards">
+    <a class="card" href="261212_Kanban_Board.html">
+      <div class="icon">📋</div>
+      <div class="title">Kanban Board</div>
+      <div class="desc">All 7 companies, meetings, Neel tracker, and personal goals in one board</div>
+      <div class="link">Open Board →</div>
+    </a>
+    <a class="card" href="261212_Kanban_Animation.html">
+      <div class="icon">🎬</div>
+      <div class="title">Animated Walkthrough</div>
+      <div class="desc">6-scene animated video showing the full command center in action</div>
+      <div class="link">Watch Animation →</div>
+    </a>
+    <a class="card" href="261212_Kanban_Board.md" target="_blank">
+      <div class="icon">📄</div>
+      <div class="title">Markdown Board</div>
+      <div class="desc">Raw markdown version with all tasks, meetings, and tracker data</div>
+      <div class="link">View Markdown →</div>
+    </a>
+  </div>
+</div>
+</body>
+</html>
